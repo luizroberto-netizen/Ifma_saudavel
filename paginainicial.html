@@ -60,21 +60,75 @@
         </div>
     </footer>
 
-    <script>
-     document.addEventListener('DOMContentLoaded', () => {
-    
-    const menuToggle = document.getElementById('mobile-menu') || document.getElementById('menu-toggle');
-    
-    const navMenu = document.getElementById('nav-menu') || document.querySelector('header nav');
+   <div id="modal-logout" class="modal-overlay" aria-hidden="true">
+        <div class="modal-box">
+            <h3>Encerrar Sessão</h3>
+            <p>Tem certeza que deseja sair do <strong>IFMA Saudável</strong>?</p>
+            <div class="modal-acoes">
+                <button type="button" id="cancelar-logout" class="btn-cancelar">Cancelar</button>
+                <button type="button" id="confirmar-logout" class="btn-confirmar-sair">Sim, sair</button>
+            </div>
+        </div>
+    </div>
 
-    if (menuToggle && navMenu) {
-        menuToggle.addEventListener('click', () => {
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
            
-            navMenu.classList.toggle('active');
-        });
-    }
-});
-    </script>
+            const menuToggle = document.getElementById('mobile-menu');
+            const navMenu = document.getElementById('nav-menu');
 
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                });
+            }
+
+          
+            const btnLogout = document.getElementById('btn-logout');
+            const modalLogout = document.getElementById('modal-logout');
+            const btnCancelar = document.getElementById('cancelar-logout');
+            const btnConfirmar = document.getElementById('confirmar-logout');
+
+            if (btnLogout && modalLogout) {
+                
+                btnLogout.addEventListener('click', () => {
+                    if (navMenu) navMenu.classList.remove('active'); 
+                    modalLogout.classList.add('ativo');
+                });
+
+                
+                btnCancelar.addEventListener('click', () => {
+                    modalLogout.classList.remove('ativo');
+                });
+
+            
+                modalLogout.addEventListener('click', (e) => {
+                    if (e.target === modalLogout) {
+                        modalLogout.classList.remove('ativo');
+                    }
+                });
+
+               
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && modalLogout.classList.contains('ativo')) {
+                        modalLogout.classList.remove('ativo');
+                    }
+                });
+
+                
+                btnConfirmar.addEventListener('click', () => {
+                    btnConfirmar.textContent = 'Saindo...';
+                    btnConfirmar.disabled = true;
+
+                  
+                    localStorage.removeItem('usuarioLogado');
+                    sessionStorage.clear();
+
+                    
+                    window.location.replace('index.html');
+                });
+            }
+        });
+    </script>
 </body>
 </html>
