@@ -16,7 +16,6 @@
             <ul>
                 <li><a href="paginainicial.html">Início</a></li>
                 <li><a href="pagcardapio.html">Cardápio</a></li>
-                <li><a href="pagnoticias.html">Notícias</a></li>
                 <li><a href="paginapodcast.html" class="active">Podcasts</a></li>
                 <li><a href="paginfomacoes.html">Informações</a></li>
             </ul>
@@ -41,12 +40,12 @@
                 </div>
             </section>
 
-            <!-- ===== Lista de episódios ===== -->
+          
             <section id="podcast-list">
                 <div class="ep-list" id="ep-list"></div>
             </section>
 
-            <!-- ===== Detalhe do episódio ===== -->
+            
             <section id="podcast-detail">
                 <button class="back-link" onclick="showList()">&larr; Voltar para todos os episódios</button>
 
@@ -99,7 +98,7 @@
     </footer>
 
     <script>
-        // ---------- Menu mobile ----------
+      
         document.addEventListener("DOMContentLoaded", () => {
             const menuToggle = document.getElementById("menu-toggle");
             const navMenu = document.getElementById("nav-menu");
@@ -114,8 +113,7 @@
             overlay.addEventListener("click", toggle);
         });
 
-        // ---------- Dados dos episódios ----------
-        // Para adicionar um novo episódio, copie um objeto do array abaixo e preencha os dados.
+       
         const episodes = [
             {
                 id: "1VVyylmjyE3naESeOiV0aP",
@@ -141,7 +139,7 @@
                 cover: "logo-podcast.png",
                 description: "Olááááá! Nesse episódio vamos falar um pouco sobre a classificação dos alimentos a partir do entendimento do grau de processamento conforme descrito no Guia Alimentar para a População Brasileira."
             }
-            // { id: "...", title: "...", date: "...", duration: "...", cover: "...", description: "..." },
+          
         ];
 
         const listEl = document.getElementById("ep-list");
@@ -173,7 +171,7 @@
         }
 
         function showList() {
-            document.getElementById("d-iframe").src = ""; // para o áudio ao voltar
+            document.getElementById("d-iframe").src = ""; 
             document.getElementById("podcast-detail").style.display = "none";
             document.getElementById("podcast-list").style.display = "block";
         }
