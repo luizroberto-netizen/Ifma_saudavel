@@ -32,7 +32,6 @@ form.addEventListener('submit', (event) => {
     // Pequeno atraso simulando verificação para melhor experiência do usuário
     setTimeout(() => {
         if (usuarioDigitado === 'admin' && senhaDigitada === '1234') {
-            exibirMensagem('Login bem-sucedido! Redirecionando...', 'sucesso');
             
             // Salva a sessão no navegador
             sessionStorage.setItem('estaLogado', 'true');
