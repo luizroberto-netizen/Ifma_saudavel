@@ -43,6 +43,92 @@ header h1 {
     font-size: 1.5rem;
 }
 
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.modal-overlay.ativo {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-box {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 380px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    border-top: 5px solid var(--verde-principal);
+    transform: translateY(-15px);
+    transition: transform 0.25s ease;
+}
+
+.modal-overlay.ativo .modal-box {
+    transform: translateY(0);
+}
+
+.modal-box h3 {
+    color: var(--verde-escuro);
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+
+.modal-box p {
+    color: var(--texto);
+    margin-bottom: 22px;
+    font-size: 0.95rem;
+}
+
+.modal-acoes {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.btn-cancelar,
+.btn-confirmar-sair {
+    flex: 1;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background 0.2s;
+}
+
+.btn-cancelar {
+    background-color: #e0e0e0;
+    color: #333;
+}
+
+.btn-cancelar:hover {
+    background-color: #d0d0d0;
+}
+
+.btn-confirmar-sair {
+    background-color: #c62828;
+    color: white;
+}
+
+.btn-confirmar-sair:hover {
+    background-color: #b71c1c;
+}
+
 .menu-toggle {
     background: none;
     border: none;
