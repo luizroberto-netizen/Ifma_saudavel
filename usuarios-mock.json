@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "nome": "admin",
+    "matricula": "ADMIN001",
+    "senha": "123",
+    "perfil": "admin",
+    "campus": "São José de Ribamar"
+  },
+  {
+    "id": 2,
+    "nome": "Aluno IFMA Teste",
+    "matricula": "20261SJR0001",
+    "senha": "456",
+    "perfil": "aluno",
+    "campus": "São José de Ribamar"
+  }
+]

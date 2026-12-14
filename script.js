@@ -4,6 +4,28 @@ const campoSenha = document.querySelector('#senha');
 const botaoMostrar = document.querySelector('#alternarSenha');
 const botaoEntrar = form.querySelector('.botao-entrar');
 
+// Usuários de teste direto no frontend (sem servidor e sem MySQL)
+const usuariosMock = [
+    {
+        id: 1,
+        nome: 'admin',
+        matricula: 'ADMIN001',
+        senha: '1234',
+        perfil: 'admin',
+        campus: 'São José de Ribamar',
+        redirect: 'paginainicial.html'
+    },
+    {
+        id: 2,
+        nome: 'Aluno IFMA Teste',
+        matricula: '20261SJR0001',
+        senha: '123',
+        perfil: 'aluno',
+        campus: 'São José de Ribamar',
+        redirect: 'paginainicial.html'
+    }
+];
+
 // Mostrar ou ocultar a senha
 botaoMostrar.addEventListener('click', () => {
     const estaOculta = campoSenha.type === 'password';
@@ -18,32 +40,36 @@ function exibirMensagem(texto, tipo) {
     mensagem.className = 'mensagem ' + tipo;
 }
 
-// Validação local de login e redirecionamento
 form.addEventListener('submit', (event) => {
     event.preventDefault();
 
-    const usuarioDigitado = document.querySelector('#matricula').value.trim();
+    const digitado = document.querySelector('#matricula').value.trim().toLowerCase();
     const senhaDigitada = campoSenha.value;
 
     botaoEntrar.disabled = true;
     botaoEntrar.textContent = 'Verificando...';
     exibirMensagem('', '');
 
-    // Pequeno atraso simulando verificação para melhor experiência do usuário
     setTimeout(() => {
-        if (usuarioDigitado === 'admin' && senhaDigitada === '1234') {
-            
-            // Salva a sessão no navegador
+        const usuarioEncontrado = usuariosMock.find((u) => {
+            const bateNome = String(u.nome || '').toLowerCase() === digitado;
+            const bateMatricula = String(u.matricula || '').toLowerCase() === digitado;
+            return (bateNome || bateMatricula) && u.senha === senhaDigitada;
+        });
+
+        if (usuarioEncontrado) {
             sessionStorage.setItem('estaLogado', 'true');
-            sessionStorage.setItem('usuarioLogado', usuarioDigitado);
+            sessionStorage.setItem('usuarioLogado', usuarioEncontrado.nome);
+            sessionStorage.setItem('perfilUsuario', usuarioEncontrado.perfil);
+            sessionStorage.setItem('matriculaUsuario', usuarioEncontrado.matricula);
 
-            // Redireciona para a página inicial após 1 segundo
+            exibirMensagem('Login realizado! Redirecionando...', 'sucesso');
+
             setTimeout(() => {
-                window.location.href = 'paginainicial.html'; 
-            }, 1000);
-
+                window.location.href = usuarioEncontrado.redirect;
+            }, 800);
         } else {
-            exibirMensagem('Matrícula ou senha incorretos.', 'erro');
+            exibirMensagem('Matrícula/usuário ou senha incorretos.', 'erro');
             botaoEntrar.disabled = false;
             botaoEntrar.textContent = 'Entrar';
         }
