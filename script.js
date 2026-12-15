@@ -9,7 +9,7 @@ const usuariosMock = [
     {
         id: 1,
         nome: 'admin',
-        matricula: 'ADMIN001',
+        matricula: 'ADMIN',
         senha: '1234',
         perfil: 'admin',
         campus: 'São José de Ribamar',
@@ -18,8 +18,8 @@ const usuariosMock = [
     {
         id: 2,
         nome: 'Aluno IFMA Teste',
-        matricula: '20261SJR0001',
-        senha: '123',
+        matricula: 'aluno',
+        senha: '0000',
         perfil: 'aluno',
         campus: 'São José de Ribamar',
         redirect: 'paginainicial.html'
