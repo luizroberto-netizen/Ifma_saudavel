@@ -26,7 +26,7 @@ const usuariosMock = [
     }
 ];
 
-// Mostrar ou ocultar a senha
+
 botaoMostrar.addEventListener('click', () => {
     const estaOculta = campoSenha.type === 'password';
     campoSenha.type = estaOculta ? 'text' : 'password';
