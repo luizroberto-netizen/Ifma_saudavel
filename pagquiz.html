@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <script src="auth.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilopagquiz.css">
+    <title>IFMA Saudável - Quiz</title>
+</head>
+<body>
+
+    <header>
+        <button class="menu-toggle" id="mobile-menu" aria-label="Abrir Menu">☰</button>
+        <h1>IFMA Saudável</h1>
+
+        <nav id="nav-menu">
+            <ul>
+                <li><a href="paginainicial.html">Início</a></li>
+                <li><a href="pagcardapio.html">Cardápio</a></li>
+                <li><a href="paginapodcast.html">Podcasts</a></li>
+                <li><a href="pagquiz.html" class="active">Quiz</a></li>
+                <li><a href="paginfomacoes.html">Informações</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="menu-overlay" id="menu-overlay"></div>
+
+    <div class="layout-container">
+        <main class="conteudo-principal">
+
+            <section class="informacoes">
+                <h2>🧠 Quiz da Alimentação Saudável</h2>
+                <p>Teste o que você sabe sobre alimentação e nutrição. São 10 perguntas sobre o Guia Alimentar, o cardápio da escola e os temas do nosso podcast.</p>
+            </section>
+
+            <section class="quiz-card" id="quiz-area" aria-live="polite"></section>
+
+        </main>
+
+        <aside class="barra-lateral">
+            <div class="card-aside">
+                <h3>Seu recorde</h3>
+                <p id="recorde">Você ainda não jogou. Que tal começar agora?</p>
+            </div>
+
+            <div class="card-aside">
+                <h3>Quer ir melhor?</h3>
+                <p>Ouça os episódios do <a href="paginapodcast.html">podcast Fome de quê?</a> e confira o <a href="pagcardapio.html">cardápio da semana</a>.</p>
+            </div>
+
+            <div class="card-aside">
+                <h3>Guia de Alimentação Brasileiro</h3>
+                <a href="https://cfn.org.br/wp-content/uploads/2015/12/Guia-Alimentar-da-Populacao-Brasileira.pdf" target="_blank" rel="noopener">PDF do Guia Alimentar da População Brasileira</a>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <div>
+            <h4>Sobre o IFMA Saudável</h4>
+            <p>Plataforma voltada para a difusão de conhecimento sobre saúde e nutrição.</p>
+        </div>
+        <div>
+            <h4>Navegação Rápida</h4>
+            <a href="#">Política de Privacidade</a>
+        </div>
+        <div>
+            <h4>Contato & Redes</h4>
+            <p>Email: contato@ifmasaudavel.com</p>
+            <p>Telefone: (11) 99999-8888</p>
+        </div>
+    </footer>
+
+    <script>
+        /* ===== Menu mobile ===== */
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggle = document.getElementById('mobile-menu');
+            const nav = document.getElementById('nav-menu');
+            const overlay = document.getElementById('menu-overlay');
+            const alternar = () => { nav.classList.toggle('active'); overlay.classList.toggle('active'); };
+            toggle.addEventListener('click', alternar);
+            overlay.addEventListener('click', alternar);
+        });
+
+        /* ===== Perguntas (para editar, é só mexer nesta lista) =====
+           p = pergunta | o = alternativas | c = índice da resposta certa (começa em 0) | e = explicação */
+        const PERGUNTAS = [
+            { p: 'Segundo o Guia Alimentar para a População Brasileira, a base da alimentação deve ser feita de:',
+              o: ['Alimentos ultraprocessados', 'Alimentos in natura ou minimamente processados', 'Suplementos e barras de proteína', 'Alimentos congelados prontos'],
+              c: 1, e: 'O Guia recomenda priorizar alimentos in natura e minimamente processados, como frutas, legumes, arroz, feijão e carnes.' },
+            { p: 'Qual destes alimentos é considerado ultraprocessado?',
+              o: ['Banana', 'Arroz integral', 'Refrigerante', 'Feijão carioca'],
+              c: 2, e: 'Refrigerantes são ultraprocessados: levam açúcar, aditivos e ingredientes que não usamos na cozinha de casa.' },
+            { p: 'Para que serve principalmente a água que bebemos durante o dia?',
+              o: ['Só para matar a sede', 'Ajuda na digestão e na concentração', 'Substitui as refeições', 'Dá energia como o açúcar'],
+              c: 1, e: 'Manter-se hidratado ajuda na digestão e melhora a concentração nos estudos.' },
+            { p: 'Qual nutriente tem como função principal construir e reparar os tecidos do corpo?',
+              o: ['Proteínas', 'Açúcares simples', 'Sal', 'Gorduras trans'],
+              c: 0, e: 'As proteínas ajudam a formar músculos e a reparar tecidos. Estão em carnes, ovos, leite e feijão.' },
+            { p: 'Para o corpo aproveitar melhor o ferro do feijão, o que ajuda?',
+              o: ['Tomar refrigerante junto', 'Comer uma fruta rica em vitamina C, como laranja', 'Beber café logo depois', 'Comer só o caldo'],
+              c: 1, e: 'A vitamina C aumenta a absorção do ferro de origem vegetal. Já o café logo após a refeição atrapalha.' },
+            { p: 'Qual é uma boa forma de reduzir o desperdício de alimentos?',
+              o: ['Jogar fora talos e cascas', 'Comprar sempre além do necessário', 'Aproveitar talos, folhas e cascas em receitas', 'Servir o prato bem cheio'],
+              c: 2, e: 'Talos, folhas e cascas são nutritivos e podem virar refogados, bolos e caldos. Esse é o tema do episódio #1 do podcast.' },
+            { p: 'Se você percebe sinais de um transtorno alimentar em alguém próximo, o mais indicado é:',
+              o: ['Ignorar, pois passa sozinho', 'Fazer piada sobre a alimentação da pessoa', 'Conversar com cuidado e incentivar a busca por ajuda profissional', 'Obrigar a pessoa a comer'],
+              c: 2, e: 'Acolher sem julgar e incentivar o tratamento com profissionais de saúde é o caminho. O assunto é do episódio #2 do podcast.' },
+            { p: 'No cardápio da escola, o macarrão ao alho e óleo traz qual alerta de alérgeno?',
+              o: ['Lactose', 'Glúten', 'Frango', 'Carne'],
+              c: 1, e: 'O macarrão é feito de trigo, que contém glúten. Por isso ele aparece com a tag 🌾 Glúten no cardápio.' },
+            { p: 'Onde encontramos mais fibras, que ajudam o funcionamento do intestino?',
+              o: ['Frutas, verduras, feijão e grãos integrais', 'Refrigerantes', 'Biscoitos recheados', 'Salgadinhos de pacote'],
+              c: 0, e: 'Fibras estão nos alimentos de origem vegetal pouco processados, como frutas, verduras, leguminosas e cereais integrais.' },
+            { p: 'Qual combinação do prato tradicional brasileiro é uma ótima parceria nutricional?',
+              o: ['Arroz com feijão', 'Batata frita com refrigerante', 'Bolacha com suco de caixinha', 'Macarrão instantâneo com salgadinho'],
+              c: 0, e: 'Arroz com feijão se complementam bem e, com legumes e verduras, formam uma refeição equilibrada.' }
+        ];
+
+        const area = document.getElementById('quiz-area');
+        const recordeEl = document.getElementById('recorde');
+        const CHAVE = 'ifmaQuizRecorde';
+        let ordem = [], atual = 0, pontos = 0, respondida = false;
+
+        function lerRecorde() {
+            try { const v = localStorage.getItem(CHAVE); return v === null ? null : Number(v); } catch (e) { return null; }
+        }
+        function salvarRecorde(v) {
+            try { localStorage.setItem(CHAVE, String(v)); } catch (e) { /* sem armazenamento: segue sem salvar */ }
+        }
+        function mostrarRecorde() {
+            const r = lerRecorde();
+            recordeEl.textContent = r === null ? 'Você ainda não jogou. Que tal começar agora?' : 'Sua melhor pontuação: ' + r + ' de ' + PERGUNTAS.length + '.';
+        }
+        function embaralhar(lista) {
+            const a = lista.slice();
+            for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+            return a;
+        }
+
+        function telaInicial() {
+            area.innerHTML =
+                '<div class="quiz-intro">' +
+                '<div class="quiz-emoji" aria-hidden="true">🥦</div>' +
+                '<h3>Pronto para o desafio?</h3>' +
+                '<p>' + PERGUNTAS.length + ' perguntas, uma por vez. Depois de cada resposta você vê a explicação.</p>' +
+                '<button type="button" class="btn-quiz" id="btn-comecar">Começar quiz</button>' +
+                '</div>';
+            document.getElementById('btn-comecar').addEventListener('click', iniciar);
+        }
+
+        function iniciar() {
+            ordem = embaralhar(PERGUNTAS.map((_, i) => i));
+            atual = 0; pontos = 0;
+            mostrarPergunta();
+        }
+
+        function mostrarPergunta() {
+            respondida = false;
+            const q = PERGUNTAS[ordem[atual]];
+            const alternativas = embaralhar(q.o.map((txt, i) => ({ txt, certa: i === q.c })));
+            const pct = Math.round((atual / PERGUNTAS.length) * 100);
+
+            area.innerHTML =
+                '<div class="quiz-topo"><span>Pergunta ' + (atual + 1) + ' de ' + PERGUNTAS.length + '</span><span>⭐ ' + pontos + ' pts</span></div>' +
+                '<div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><div class="barra-preench" style="width:' + pct + '%"></div></div>' +
+                '<h3 class="quiz-pergunta"></h3>' +
+                '<div class="opcoes" id="opcoes"></div>' +
+                '<div class="feedback" id="feedback" hidden></div>' +
+                '<button type="button" class="btn-quiz" id="btn-prox" hidden></button>';
+
+            area.querySelector('.quiz-pergunta').textContent = q.p;
+            const opcoes = document.getElementById('opcoes');
+            alternativas.forEach((alt, i) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'opcao';
+                b.innerHTML = '<span class="letra">' + 'ABCD'[i] + '</span><span class="txt"></span>';
+                b.querySelector('.txt').textContent = alt.txt;
+                b.dataset.certa = alt.certa ? '1' : '0';
+                b.addEventListener('click', () => responder(b, q));
+                opcoes.appendChild(b);
+            });
+        }
+
+        function responder(botao, q) {
+            if (respondida) return;
+            respondida = true;
+            const acertou = botao.dataset.certa === '1';
+            if (acertou) pontos++;
+
+            document.querySelectorAll('.opcao').forEach(b => {
+                b.disabled = true;
+                if (b.dataset.certa === '1') b.classList.add('certa');
+            });
+            if (!acertou) botao.classList.add('errada');
+
+            const fb = document.getElementById('feedback');
+            fb.hidden = false;
+            fb.className = 'feedback ' + (acertou ? 'ok' : 'erro');
+            fb.innerHTML = '<strong>' + (acertou ? '✅ Acertou!' : '❌ Quase lá!') + '</strong> <span></span>';
+            fb.querySelector('span').textContent = q.e;
+
+            const prox = document.getElementById('btn-prox');
+            prox.hidden = false;
+            prox.textContent = atual === PERGUNTAS.length - 1 ? 'Ver resultado' : 'Próxima pergunta →';
+            prox.addEventListener('click', () => {
+                atual++;
+                if (atual < PERGUNTAS.length) mostrarPergunta(); else resultado();
+            });
+            prox.focus();
+        }
+
+        function resultado() {
+            const total = PERGUNTAS.length;
+            const anterior = lerRecorde();
+            const novoRecorde = anterior === null || pontos > anterior;
+            if (novoRecorde) salvarRecorde(pontos);
+            mostrarRecorde();
+
+            let emoji, titulo, texto;
+            if (pontos >= 9) { emoji = '🏆'; titulo = 'Nutri expert!'; texto = 'Você domina o assunto. Compartilhe o quiz com os colegas!'; }
+            else if (pontos >= 7) { emoji = '🥳'; titulo = 'Muito bem!'; texto = 'Você já sabe bastante sobre alimentação saudável.'; }
+            else if (pontos >= 5) { emoji = '🙂'; titulo = 'Bom caminho!'; texto = 'Falta pouco. Os episódios do podcast podem ajudar.'; }
+            else { emoji = '📚'; titulo = 'Vamos revisar?'; texto = 'Dê uma olhada no Guia Alimentar e no podcast e tente de novo.'; }
+
+            area.innerHTML =
+                '<div class="quiz-intro">' +
+                '<div class="quiz-emoji" aria-hidden="true">' + emoji + '</div>' +
+                '<h3>' + titulo + '</h3>' +
+                '<p class="placar">' + pontos + ' <small>de ' + total + ' acertos</small></p>' +
+                '<p>' + texto + '</p>' +
+                (novoRecorde ? '<p class="selo-recorde">🎉 Novo recorde!</p>' : '') +
+                '<div class="quiz-botoes">' +
+                '<button type="button" class="btn-quiz" id="btn-again">Jogar de novo</button>' +
+                '<a class="btn-quiz sec" href="paginapodcast.html">Ouvir o podcast</a>' +
+                '</div></div>';
+            document.getElementById('btn-again').addEventListener('click', iniciar);
+        }
+
+        mostrarRecorde();
+        telaInicial();
+    </script>
+</body>
+</html>
