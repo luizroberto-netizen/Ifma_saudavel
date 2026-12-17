@@ -38,11 +38,12 @@
                 </div>
             </section>
 
-            <!-- Coluna da direita: formulário -->
+            <!-- Coluna da direita: formulários -->
             <section class="login-form-side">
-                <h2>Login </h2>
-                <p class="subtitulo">Use a matrícula e a senha da sua conta.</p>
+                <h2 id="titulo-auth">Login</h2>
+                <p class="subtitulo" id="subtitulo-auth">Use a matrícula e a senha da sua conta.</p>
 
+                <!-- FORMULÁRIO DE LOGIN -->
                 <form id="loginForm" action="/api/login" method="post">
                     <div class="field-group">
                         <label for="matricula">Matrícula</label>
@@ -60,8 +61,42 @@
                     <p id="mensagem" class="mensagem" role="alert" aria-live="polite"></p>
 
                     <button type="submit" class="botao-entrar">Entrar</button>
+
+                    <p style="margin-top: 14px; text-align: center; font-size: 14px;">
+                        Ainda não tem conta?
+                        <a href="#" id="irParaCadastro" style="font-weight: 600;">Criar conta</a>
+                    </p>
                 </form>
-</a></p>
+
+                <!-- FORMULÁRIO DE CADASTRO -->
+                <form id="cadastroForm" action="/api/cadastro" method="post" style="display: none;">
+                    <div class="field-group">
+                        <label for="cad-nome">Nome completo</label>
+                        <input type="text" id="cad-nome" name="nome" placeholder="Digite seu nome" autocomplete="name" required>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="cad-matricula">Matrícula</label>
+                        <input type="text" id="cad-matricula" name="matricula" placeholder="Digite sua matrícula" autocomplete="username" required>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="cad-senha">Senha</label>
+                        <div class="campo-senha">
+                            <input type="password" id="cad-senha" name="senha" placeholder="Crie uma senha" autocomplete="new-password" required>
+                            <button type="button" id="alternarSenhaCadastro" class="botao-mostrar" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button>
+                        </div>
+                    </div>
+
+                    <p id="mensagem-cadastro" class="mensagem" role="alert" aria-live="polite"></p>
+
+                    <button type="submit" class="botao-entrar">Cadastrar</button>
+
+                    <p style="margin-top: 14px; text-align: center; font-size: 14px;">
+                        Já tem uma conta?
+                        <a href="#" id="irParaLogin" style="font-weight: 600;">Entrar</a>
+                    </p>
+                </form>
             </section>
 
         </div>

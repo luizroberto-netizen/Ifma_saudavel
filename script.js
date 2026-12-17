@@ -1,77 +1,143 @@
-const form = document.querySelector('#loginForm');
-const mensagem = document.querySelector('#mensagem');
+const loginForm = document.querySelector('#loginForm');
+const cadastroForm = document.querySelector('#cadastroForm');
+const tituloAuth = document.querySelector('#titulo-auth');
+const subtituloAuth = document.querySelector('#subtitulo-auth');
+
+const mensagemLogin = document.querySelector('#mensagem');
+const mensagemCadastro = document.querySelector('#mensagem-cadastro');
+
 const campoSenha = document.querySelector('#senha');
 const botaoMostrar = document.querySelector('#alternarSenha');
-const botaoEntrar = form.querySelector('.botao-entrar');
+const campoSenhaCadastro = document.querySelector('#cad-senha');
+const botaoMostrarCadastro = document.querySelector('#alternarSenhaCadastro');
 
-// Usuários de teste direto no frontend (sem servidor e sem MySQL)
-const usuariosMock = [
-    {
-        id: 1,
-        nome: 'admin',
-        matricula: 'ADMIN',
-        senha: '1234',
-        perfil: 'admin',
-        campus: 'São José de Ribamar',
-        redirect: 'paginainicial.html'
-    },
-    {
-        id: 2,
-        nome: 'Aluno IFMA Teste',
-        matricula: 'aluno',
-        senha: '0000',
-        perfil: 'aluno',
-        campus: 'São José de Ribamar',
-        redirect: 'paginainicial.html'
-    }
-];
+const botaoEntrar = loginForm.querySelector('.botao-entrar');
+const botaoCadastrar = cadastroForm.querySelector('.botao-entrar');
 
-
-botaoMostrar.addEventListener('click', () => {
-    const estaOculta = campoSenha.type === 'password';
-    campoSenha.type = estaOculta ? 'text' : 'password';
-    botaoMostrar.textContent = estaOculta ? 'Ocultar' : 'Mostrar';
-    botaoMostrar.setAttribute('aria-label', estaOculta ? 'Ocultar senha' : 'Mostrar senha');
-    botaoMostrar.setAttribute('aria-pressed', String(estaOculta));
-});
-
-function exibirMensagem(texto, tipo) {
-    mensagem.textContent = texto;
-    mensagem.className = 'mensagem ' + tipo;
+// Alternar entre mostrar e ocultar senha
+function configurarMostrarSenha(botao, campo) {
+    botao.addEventListener('click', () => {
+        const estaOculta = campo.type === 'password';
+        campo.type = estaOculta ? 'text' : 'password';
+        botao.textContent = estaOculta ? 'Ocultar' : 'Mostrar';
+        botao.setAttribute('aria-label', estaOculta ? 'Ocultar senha' : 'Mostrar senha');
+        botao.setAttribute('aria-pressed', String(estaOculta));
+    });
 }
 
-form.addEventListener('submit', (event) => {
+configurarMostrarSenha(botaoMostrar, campoSenha);
+configurarMostrarSenha(botaoMostrarCadastro, campoSenhaCadastro);
+
+function exibirMensagem(elemento, texto, tipo) {
+    elemento.textContent = texto;
+    elemento.className = 'mensagem ' + tipo;
+}
+
+// Alternar para a tela de Cadastro
+document.querySelector('#irParaCadastro').addEventListener('click', (e) => {
+    e.preventDefault();
+    loginForm.style.display = 'none';
+    cadastroForm.style.display = 'block';
+    tituloAuth.textContent = 'Criar Conta';
+    subtituloAuth.textContent = 'Preencha seus dados para se cadastrar.';
+    exibirMensagem(mensagemLogin, '', '');
+});
+
+// Alternar para a tela de Login
+document.querySelector('#irParaLogin').addEventListener('click', (e) => {
+    e.preventDefault();
+    cadastroForm.style.display = 'none';
+    loginForm.style.display = 'block';
+    tituloAuth.textContent = 'Login';
+    subtituloAuth.textContent = 'Use a matrícula e a senha da sua conta.';
+    exibirMensagem(mensagemCadastro, '', '');
+});
+
+// Enviar formulário de LOGIN
+loginForm.addEventListener('submit', async (event) => {
     event.preventDefault();
 
-    const digitado = document.querySelector('#matricula').value.trim().toLowerCase();
-    const senhaDigitada = campoSenha.value;
+    const matricula = document.querySelector('#matricula').value.trim();
+    const senha = campoSenha.value;
 
     botaoEntrar.disabled = true;
     botaoEntrar.textContent = 'Verificando...';
-    exibirMensagem('', '');
+    exibirMensagem(mensagemLogin, '', '');
 
-    setTimeout(() => {
-        const usuarioEncontrado = usuariosMock.find((u) => {
-            const bateNome = String(u.nome || '').toLowerCase() === digitado;
-            const bateMatricula = String(u.matricula || '').toLowerCase() === digitado;
-            return (bateNome || bateMatricula) && u.senha === senhaDigitada;
+    try {
+        const resposta = await fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ matricula, senha })
         });
 
-        if (usuarioEncontrado) {
-            sessionStorage.setItem('estaLogado', 'true');
-            sessionStorage.setItem('usuarioLogado', usuarioEncontrado.nome);
-            sessionStorage.setItem('perfilUsuario', usuarioEncontrado.perfil);
-            sessionStorage.setItem('matriculaUsuario', usuarioEncontrado.matricula);
+        const dados = await resposta.json();
 
-            exibirMensagem('Login realizado! Redirecionando...', 'sucesso');
+        if (resposta.ok && dados.sucesso) {
+            sessionStorage.setItem('estaLogado', 'true');
+            sessionStorage.setItem('usuarioLogado', dados.usuario.nome);
+            sessionStorage.setItem('perfilUsuario', dados.usuario.perfil);
+            sessionStorage.setItem('matriculaUsuario', dados.usuario.matricula);
+            sessionStorage.setItem('token', dados.token);
+
+            exibirMensagem(mensagemLogin, 'Login realizado! Redirecionando...', 'sucesso');
 
             setTimeout(() => {
-                window.location.href = usuarioEncontrado.redirect;
+                window.location.href = dados.redirect || 'paginainicial.html';
             }, 800);
         } else {
-            exibirMensagem('Matrícula/usuário ou senha incorretos.', 'erro');
+            exibirMensagem(mensagemLogin, dados.mensagem || 'Matrícula ou senha incorretos.', 'erro');
             botaoEntrar.disabled = false;
             botaoEntrar.textContent = 'Entrar';
         }
-    }, 600);
+    } catch (erro) {
+        console.error(erro);
+        exibirMensagem(mensagemLogin, 'Erro ao conectar com o servidor.', 'erro');
+        botaoEntrar.disabled = false;
+        botaoEntrar.textContent = 'Entrar';
+    }
+});
+
+// Enviar formulário de CADASTRO
+cadastroForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const nome = document.querySelector('#cad-nome').value.trim();
+    const matricula = document.querySelector('#cad-matricula').value.trim();
+    const senha = campoSenhaCadastro.value;
+
+    botaoCadastrar.disabled = true;
+    botaoCadastrar.textContent = 'Cadastrando...';
+    exibirMensagem(mensagemCadastro, '', '');
+
+    try {
+        const resposta = await fetch('/api/cadastro', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ nome, matricula, senha })
+        });
+
+        const dados = await resposta.json();
+
+        if (resposta.ok && dados.sucesso) {
+            exibirMensagem(mensagemCadastro, dados.mensagem, 'sucesso');
+            cadastroForm.reset();
+
+            setTimeout(() => {
+                document.querySelector('#irParaLogin').click();
+                document.querySelector('#matricula').value = matricula;
+                botaoCadastrar.disabled = false;
+                botaoCadastrar.textContent = 'Cadastrar';
+            }, 1200);
+        } else {
+            exibirMensagem(mensagemCadastro, dados.mensagem || 'Não foi possível cadastrar.', 'erro');
+            botaoCadastrar.disabled = false;
+            botaoCadastrar.textContent = 'Cadastrar';
+        }
+    } catch (erro) {
+        console.error(erro);
+        exibirMensagem(mensagemCadastro, 'Erro ao conectar com o servidor.', 'erro');
+        botaoCadastrar.disabled = false;
+        botaoCadastrar.textContent = 'Cadastrar';
+    }
 });
